@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { findTerm, terms, type Term } from '../data/terms'
+import { BLANK, findTerm, terms, type Term } from '../data/terms'
 import ExampleList from '../components/ExampleList'
 import TermGlyph from '../components/TermGlyph'
 import { getDraft, getExamples, saveDraft, saveExample } from '../lib/storage'
@@ -84,12 +85,39 @@ function ExampleForm({ term, editId, onSaved }: { term: Term; editId?: string; o
   const [values, setValues] = useState<Record<string, string>>(() => editing?.values ?? getDraft(term.id))
   const [message, setMessage] = useState('')
 
+  const change = (key: string, value: string) => {
+    const next = { ...values, [key]: value }
+    setValues(next)
+    setMessage('')
+    if (!editing) saveDraft(term.id, next)
+  }
+
+  // 첫 번째 빈자리를 선택해 두어 바로 입력하면 바뀌게 한다.
+  const selectBlank = (key: string, from = 0) => {
+    const box = document.getElementById(`field-${key}`) as HTMLTextAreaElement
+    const at = box.value.indexOf(BLANK, from)
+    box.focus()
+    if (at >= 0) box.setSelectionRange(at, at + BLANK.length)
+  }
+
+  const insert = (key: string, starter: string) => {
+    const before = (values[key] ?? '').trimEnd()
+    flushSync(() => change(key, before ? `${before} ${starter}` : starter))
+    selectBlank(key, before.length)
+  }
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
     const empty = term.fields.find((f) => !values[f.key]?.trim())
     if (empty) {
       setMessage(`‘${empty.label}’ 칸을 채워 주세요.`)
       document.getElementById(`field-${empty.key}`)?.focus()
+      return
+    }
+    const unfinished = term.fields.find((f) => values[f.key].includes(BLANK))
+    if (unfinished) {
+      setMessage(`‘${unfinished.label}’ 칸의 ${BLANK} 자리를 내 말로 바꿔 주세요.`)
+      selectBlank(unfinished.key)
       return
     }
     if (!saveExample(term.id, values, editing?.id)) {
@@ -117,13 +145,17 @@ function ExampleForm({ term, editId, onSaved }: { term: Term; editId?: string; o
             rows={SHORT.has(f.key) ? 1 : 3}
             placeholder={f.hint}
             value={values[f.key] ?? ''}
-            onChange={(e) => {
-              const next = { ...values, [f.key]: e.target.value }
-              setValues(next)
-              if (!editing) saveDraft(term.id, next)
-              setMessage('')
-            }}
+            onChange={(e) => change(f.key, e.target.value)}
           />
+          {f.starters && (
+            <div className="starters" role="group" aria-label={`${f.label} 문장 틀`}>
+              {f.starters.map((s) => (
+                <button type="button" key={s} onClick={() => insert(f.key, s)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       ))}
       <button className="primary">예시 저장</button>

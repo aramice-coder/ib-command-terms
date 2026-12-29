@@ -2,7 +2,11 @@ export interface Field {
   key: string
   label: string
   hint: string
+  /** 눌러서 넣는 문장 틀. ○○은 학생이 자기 말로 바꿀 자리다. 나열하시오는 문장으로 쓰지 않으므로 없다. */
+  starters?: string[]
 }
+
+export const BLANK = '○○'
 
 export interface Term {
   id: string
@@ -39,8 +43,18 @@ export const terms: Term[] = [
     tip: '나누기만 하고 끝내지 마세요. 나눈 요소들이 서로 어떻게 연결되는지까지 밝혀야 합니다.',
     fields: [
       { key: 'topic', label: '분석할 대상', hint: '무엇을 나누어 볼까요?' },
-      { key: 'parts', label: '나눈 요소', hint: '어떤 요소로 이루어져 있나요?' },
-      { key: 'link', label: '요소 사이의 관계', hint: '요소들은 서로 어떻게 연결되나요?' },
+      {
+        key: 'parts',
+        label: '나눈 요소',
+        starters: ['○○은/는 크게 ○○와/과 ○○(으)로 나눌 수 있다.'],
+        hint: '어떤 요소로 이루어져 있나요?',
+      },
+      {
+        key: 'link',
+        label: '요소 사이의 관계',
+        starters: ['○○은/는 ○○에 영향을 준다.', '이 관계를 통해 ○○을/를 알 수 있다.'],
+        hint: '요소들은 서로 어떻게 연결되나요?',
+      },
     ],
     sample: {
       topic: '비가 만들어지는 과정',
@@ -59,7 +73,12 @@ export const terms: Term[] = [
     fields: [
       { key: 'a', label: '대상 1', hint: '첫 번째 대상' },
       { key: 'b', label: '대상 2', hint: '두 번째 대상' },
-      { key: 'diff', label: '차이점', hint: '어떤 기준에서 어떻게 다른가요?' },
+      {
+        key: 'diff',
+        label: '차이점',
+        starters: ['○○은/는 ○○하지만, ○○은/는 ○○하다.', '○○와/과 달리 ○○은/는 ○○하다.', '가장 큰 차이점은 ○○이다.'],
+        hint: '어떤 기준에서 어떻게 다른가요?',
+      },
     ],
     sample: {
       a: '비',
@@ -78,7 +97,12 @@ export const terms: Term[] = [
     fields: [
       { key: 'a', label: '대상 1', hint: '첫 번째 대상' },
       { key: 'b', label: '대상 2', hint: '두 번째 대상' },
-      { key: 'same', label: '공통점', hint: '어떤 점이 비슷한가요?' },
+      {
+        key: 'same',
+        label: '공통점',
+        starters: ['○○와/과 ○○은/는 모두 ○○하다.', '○○처럼 ○○도 ○○하다.', '두 대상의 공통점은 ○○이다.'],
+        hint: '어떤 점이 비슷한가요?',
+      },
     ],
     sample: {
       a: '비',
@@ -95,8 +119,18 @@ export const terms: Term[] = [
     tip: '자료를 그대로 옮겨 적는 것은 해석이 아닙니다. 그 자료가 무엇을 뜻하는지 말하세요.',
     fields: [
       { key: 'data', label: '주어진 정보', hint: '어떤 자료, 그림, 글인가요?' },
-      { key: 'trend', label: '발견한 경향', hint: '무엇이 눈에 띄나요?' },
-      { key: 'conclusion', label: '결론', hint: '그래서 무엇을 알 수 있나요?' },
+      {
+        key: 'trend',
+        label: '발견한 경향',
+        starters: ['가장 눈에 띄는 점은 ○○이다.', '○○이/가 점점 ○○한다.'],
+        hint: '무엇이 눈에 띄나요?',
+      },
+      {
+        key: 'conclusion',
+        label: '결론',
+        starters: ['이 자료는 ○○을/를 보여 준다.', '따라서 ○○(이)라고 볼 수 있다.'],
+        hint: '그래서 무엇을 알 수 있나요?',
+      },
     ],
     sample: {
       data: '서울의 월별 강수량 그래프',
@@ -113,7 +147,12 @@ export const terms: Term[] = [
     tip: '예를 드는 것만으로는 정의가 되지 않습니다. 다른 것과 구별되는 특징을 넣으세요.',
     fields: [
       { key: 'word', label: '정의할 말', hint: '어떤 단어나 개념인가요?' },
-      { key: 'definition', label: '정확한 뜻', hint: '“…은/는 …이다”로 써 보세요.' },
+      {
+        key: 'definition',
+        label: '정확한 뜻',
+        starters: ['○○은/는 ○○을/를 뜻한다.', '○○(이)란 ○○하는 것이다.'],
+        hint: '“…은/는 …이다”로 써 보세요.',
+      },
     ],
     sample: {
       word: '비',
@@ -143,11 +182,17 @@ export const terms: Term[] = [
     tip: '서술은 “어떠한가”, 설명은 “왜 그러한가”입니다. 이유보다 모습과 순서를 자세히 쓰세요.',
     fields: [
       { key: 'topic', label: '서술할 대상', hint: '어떤 상황이나 모습인가요?' },
-      { key: 'detail', label: '자세한 모습', hint: '읽는 사람이 떠올릴 수 있게 써 보세요.' },
+      {
+        key: 'detail',
+        label: '자세한 모습',
+        starters: ['○○에는 ○○이/가 있다.', '먼저 ○○하고, 이어서 ○○한다.', '○○은/는 ○○한 모습이다.'],
+        hint: '읽는 사람이 떠올릴 수 있게 써 보세요.',
+      },
     ],
     sample: {
       topic: '소나기가 내리는 운동장',
-      detail: '하늘이 갑자기 어두워지더니 굵은 빗방울이 쏟아진다. 금세 운동장 곳곳에 물웅덩이가 생기고, 십 분쯤 지나자 비가 그치며 햇빛이 비친다.',
+      detail:
+        '하늘이 갑자기 어두워지더니 굵은 빗방울이 쏟아진다. 금세 운동장 곳곳에 물웅덩이가 생기고, 십 분쯤 지나자 비가 그치며 햇빛이 비친다.',
     },
   },
   {
@@ -160,8 +205,18 @@ export const terms: Term[] = [
     tip: '“왜냐하면”, “그 결과”로 이어지는 문장이 있는지 확인하세요. 이유가 없으면 서술에 그칩니다.',
     fields: [
       { key: 'topic', label: '설명할 현상', hint: '무슨 일이 일어나나요?' },
-      { key: 'reason', label: '이유나 원인', hint: '왜 그런가요?' },
-      { key: 'result', label: '그래서 생기는 결과', hint: '그 결과 어떻게 되나요?' },
+      {
+        key: 'reason',
+        label: '이유나 원인',
+        starters: ['왜냐하면 ○○하기 때문이다.', '○○의 원인은 ○○이다.'],
+        hint: '왜 그런가요?',
+      },
+      {
+        key: 'result',
+        label: '그래서 생기는 결과',
+        starters: ['그 결과 ○○하게 된다.', '이 때문에 ○○이/가 달라진다.'],
+        hint: '그 결과 어떻게 되나요?',
+      },
     ],
     sample: {
       topic: '겨울에는 비 대신 눈이 내리기도 한다.',
@@ -178,7 +233,12 @@ export const terms: Term[] = [
     tip: '세부 예시와 내 의견은 빼고, 원래 내용의 핵심만 남기세요.',
     fields: [
       { key: 'source', label: '원래 내용', hint: '어떤 글, 영상, 수업 내용인가요?' },
-      { key: 'summary', label: '한두 문장 요약', hint: '핵심만 남겨 보세요.' },
+      {
+        key: 'summary',
+        label: '한두 문장 요약',
+        starters: ['이 내용의 핵심은 ○○이다.', '한마디로 ○○(이)라고 할 수 있다.'],
+        hint: '핵심만 남겨 보세요.',
+      },
     ],
     sample: {
       source: '물이 증발해 구름이 되고, 비나 눈으로 내려 강과 바다로 흘러간 뒤 다시 증발한다는 과학 교과서의 한 단원',
