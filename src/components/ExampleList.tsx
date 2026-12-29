@@ -6,9 +6,11 @@ interface Props {
   examples: Example[]
   onChange: () => void
   showTerm?: boolean
+  /** 있으면 예시마다 제출 여부를 고르는 체크 칸을 보인다. */
+  selection?: { isSelected: (id: string) => boolean; toggle: (id: string) => void }
 }
 
-export default function ExampleList({ examples, onChange, showTerm }: Props) {
+export default function ExampleList({ examples, onChange, showTerm, selection }: Props) {
   const remove = (id: string) => {
     if (!window.confirm('이 예시를 삭제할까요? 되돌릴 수 없어요.')) return
     deleteExample(id)
@@ -32,6 +34,16 @@ export default function ExampleList({ examples, onChange, showTerm }: Props) {
               ))}
             </dl>
             <div className="actions">
+              {selection && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={selection.isSelected(ex.id)}
+                    onChange={() => selection.toggle(ex.id)}
+                  />
+                  제출에 포함
+                </label>
+              )}
               <time>{new Date(ex.updatedAt).toLocaleDateString('ko-KR')}</time>
               <Link to={`/term/${term.id}?edit=${ex.id}`}>고치기</Link>
               <button onClick={() => remove(ex.id)}>삭제</button>

@@ -22,6 +22,7 @@ Vite, React, TypeScript, React Router. 서버 없이 정적 파일로 배포할 
 | --- | --- |
 | `src/data/terms.ts` | 지시어의 뜻, 도움말, 입력 칸, 예시. 수업에 맞게 고칠 때 여기를 수정합니다. |
 | `src/lib/storage.ts` | 저장소 계층. 서버를 붙일 때 이 파일을 바꿉니다. |
+| `src/lib/submission.ts` | 제출용으로 복사되는 글의 모양 |
 | `src/pages/` | 첫 화면, 지시어 화면, 프로필 화면 |
 | `src/components/` | 머리글, 검색창 |
 | `public/ib-world-school.png` | IB 월드스쿨 로고 |
