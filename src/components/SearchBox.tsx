@@ -55,10 +55,10 @@ export default function SearchBox() {
         onChange={(e) => {
           setQuery(e.target.value)
           setActive(-1)
-          setOpen(true)
+          setOpen(e.target.value.trim() !== '')
         }}
-        onFocus={() => setOpen(true)}
-        onClick={() => setOpen(true)}
+        onFocus={() => setOpen(query.trim() !== '')}
+        onClick={() => setOpen(query.trim() !== '')}
         onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
       />

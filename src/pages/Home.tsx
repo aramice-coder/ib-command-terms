@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import SearchBox from '../components/SearchBox'
+import Stairs from '../components/Stairs'
 
 export default function Home() {
   const [now, setNow] = useState(() => new Date())
@@ -13,7 +14,10 @@ export default function Home() {
   return (
     <main className="home">
       <h1 className="sr-only">IB 반응지시어</h1>
-      <SearchBox />
+      <div className="home-center">
+        <SearchBox />
+        <Stairs />
+      </div>
       <time className="today" dateTime={now.toLocaleDateString('sv-SE')}>
         {now.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}
       </time>

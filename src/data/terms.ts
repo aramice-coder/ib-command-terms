@@ -8,6 +8,7 @@ export interface Term {
   id: string
   name: string
   english: string
+  level: 1 | 2 | 3
   /** 지시어가 요구하는 것 */
   meaning: string
   /** 자주 하는 실수 / 헷갈리는 지시어와의 차이 */
@@ -20,9 +21,18 @@ export interface Term {
   sample: Record<string, string>
 }
 
+// 블룸의 분류를 바탕으로 MYP 지시어를 묶은 학교 자료를 따랐다. IB가 정한 공식 서열은 아니다.
+// https://static1.squarespace.com/static/52ec6057e4b0f081ced7f862/t/5b7375774fa51a1e232dcdec/1534293369474/MYP+Command+Terms.pdf
+export const levels = [
+  { id: 1, name: '기억하기', description: '아는 것을 정확히 꺼내요' },
+  { id: 2, name: '이해하기', description: '뜻을 풀어 전달해요' },
+  { id: 3, name: '분석하기', description: '나누고 이어서 따져요' },
+] as const
+
 export const terms: Term[] = [
   {
     id: 'analyse',
+    level: 3,
     name: '분석하시오',
     english: 'Analyse',
     meaning: '대상을 요소나 구조로 나누어 핵심이 무엇인지 드러냅니다.',
@@ -40,6 +50,7 @@ export const terms: Term[] = [
   },
   {
     id: 'contrast',
+    level: 3,
     name: '대조하시오',
     english: 'Contrast',
     meaning: '둘 이상의 대상을 놓고 서로 다른 점을 밝힙니다.',
@@ -58,6 +69,7 @@ export const terms: Term[] = [
   },
   {
     id: 'compare',
+    level: 3,
     name: '비교하시오',
     english: 'Compare',
     meaning: '둘 이상의 대상을 놓고 서로 비슷한 점을 밝힙니다.',
@@ -76,6 +88,7 @@ export const terms: Term[] = [
   },
   {
     id: 'interpret',
+    level: 3,
     name: '해석하시오',
     english: 'Interpret',
     meaning: '주어진 정보에서 경향을 찾고, 아는 것을 활용해 결론을 이끌어 냅니다.',
@@ -93,6 +106,7 @@ export const terms: Term[] = [
   },
   {
     id: 'define',
+    level: 1,
     name: '정의하시오',
     english: 'Define',
     meaning: '단어, 구절, 개념의 정확한 뜻을 밝힙니다.',
@@ -108,6 +122,7 @@ export const terms: Term[] = [
   },
   {
     id: 'list',
+    level: 1,
     name: '나열하시오',
     english: 'List',
     meaning: '설명을 덧붙이지 않고 짧은 답을 차례로 제시합니다.',
@@ -120,6 +135,7 @@ export const terms: Term[] = [
   },
   {
     id: 'describe',
+    level: 2,
     name: '서술하시오',
     english: 'Describe',
     meaning: '상황, 사건, 모습, 과정을 자세히 그려 냅니다.',
@@ -136,6 +152,7 @@ export const terms: Term[] = [
   },
   {
     id: 'explain',
+    level: 2,
     name: '설명하시오',
     english: 'Explain',
     meaning: '이유나 원인을 포함하여 자세히 밝힙니다.',
@@ -154,6 +171,7 @@ export const terms: Term[] = [
   },
   {
     id: 'summarize',
+    level: 2,
     name: '요약하시오',
     english: 'Summarize',
     meaning: '전체 내용에서 중심 주제나 요점을 뽑아 간추립니다.',
