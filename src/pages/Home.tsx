@@ -12,7 +12,7 @@ export default function Home() {
 
   return (
     <main className="home">
-      <h1 className="sr-only">컴포넌트 에셋</h1>
+      <h1 className="sr-only">IB 반응지시어</h1>
       <SearchBox />
       <time className="today" dateTime={now.toLocaleDateString('sv-SE')}>
         {now.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}

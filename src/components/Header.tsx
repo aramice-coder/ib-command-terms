@@ -5,7 +5,7 @@ export default function Header() {
     <header className="header">
       <Link to="/" className="brand">
         <img src="./ib-world-school.png" alt="IB World School" width="494" height="486" />
-        <span>컴포넌트 에셋</span>
+        <span>IB 반응지시어</span>
       </Link>
       <Link to="/profile" className="profile-button" aria-label="내 프로필">
         <svg viewBox="0 0 24 24" aria-hidden="true">
