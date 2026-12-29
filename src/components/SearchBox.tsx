@@ -1,6 +1,7 @@
 import { useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { searchTerms } from '../data/terms'
+import TermGlyph from './TermGlyph'
 
 export default function SearchBox() {
   const navigate = useNavigate()
@@ -64,7 +65,7 @@ export default function SearchBox() {
       {open && (
         // mousedown을 막아 클릭 전에 입력창이 포커스를 잃지 않게 한다.
         <div className="results" onMouseDown={(e) => e.preventDefault()}>
-          <ul id="term-results" role="listbox" aria-label="반응지시어">
+          <ul className={results.length > 5 ? 'two-columns' : undefined} id="term-results" role="listbox" aria-label="반응지시어">
             {results.map((t, i) => (
               <li
                 key={t.id}
@@ -74,6 +75,7 @@ export default function SearchBox() {
                 onMouseEnter={() => setActive(i)}
                 onClick={() => go(i)}
               >
+                <TermGlyph id={t.id} />
                 <strong>{t.name}</strong>
                 <span>{t.english}</span>
               </li>

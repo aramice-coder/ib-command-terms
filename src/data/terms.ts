@@ -12,6 +12,8 @@ export interface Term {
   meaning: string
   /** 자주 하는 실수 / 헷갈리는 지시어와의 차이 */
   tip: string
+  /** 자주 헷갈리는 짝 지시어 */
+  confusedWith?: string
   /** 학생이 예시를 쓸 때 채우는 칸. 지시어의 구조를 그대로 따른다. */
   fields: Field[]
   /** 모든 지시어의 예시를 '비와 눈'이라는 한 소재로 통일해 차이가 드러나게 한다. */
@@ -41,6 +43,7 @@ export const terms: Term[] = [
     name: '대조하시오',
     english: 'Contrast',
     meaning: '둘 이상의 대상을 놓고 서로 다른 점을 밝힙니다.',
+    confusedWith: 'compare',
     tip: '차이점에 집중하세요. 같은 기준으로 두 대상을 모두 언급해야 합니다.',
     fields: [
       { key: 'a', label: '대상 1', hint: '첫 번째 대상' },
@@ -58,6 +61,7 @@ export const terms: Term[] = [
     name: '비교하시오',
     english: 'Compare',
     meaning: '둘 이상의 대상을 놓고 서로 비슷한 점을 밝힙니다.',
+    confusedWith: 'contrast',
     tip: '비교는 비슷한 점, 대조는 다른 점입니다. 두 대상을 끝까지 함께 언급하세요.',
     fields: [
       { key: 'a', label: '대상 1', hint: '첫 번째 대상' },
@@ -119,6 +123,7 @@ export const terms: Term[] = [
     name: '서술하시오',
     english: 'Describe',
     meaning: '상황, 사건, 모습, 과정을 자세히 그려 냅니다.',
+    confusedWith: 'explain',
     tip: '서술은 “어떠한가”, 설명은 “왜 그러한가”입니다. 이유보다 모습과 순서를 자세히 쓰세요.',
     fields: [
       { key: 'topic', label: '서술할 대상', hint: '어떤 상황이나 모습인가요?' },
@@ -134,6 +139,7 @@ export const terms: Term[] = [
     name: '설명하시오',
     english: 'Explain',
     meaning: '이유나 원인을 포함하여 자세히 밝힙니다.',
+    confusedWith: 'describe',
     tip: '“왜냐하면”, “그 결과”로 이어지는 문장이 있는지 확인하세요. 이유가 없으면 서술에 그칩니다.',
     fields: [
       { key: 'topic', label: '설명할 현상', hint: '무슨 일이 일어나나요?' },

@@ -44,3 +44,22 @@ export const deleteExample = (id: string) => write(EXAMPLES, getExamples().filte
 
 export const getProfile = () => read<Profile>(PROFILE, { name: '', className: '' })
 export const saveProfile = (p: Profile) => write(PROFILE, p)
+
+// 쓰던 글. 다른 화면에 다녀와도 남지만 탭을 닫으면 사라진다.
+const draftKey = (termId: string) => `component-asset:draft:${termId}`
+
+export function getDraft(termId: string): Record<string, string> {
+  try {
+    return JSON.parse(sessionStorage.getItem(draftKey(termId)) ?? 'null') ?? {}
+  } catch {
+    return {}
+  }
+}
+
+export function saveDraft(termId: string, values: Record<string, string>) {
+  try {
+    sessionStorage.setItem(draftKey(termId), JSON.stringify(values))
+  } catch {
+    // 임시 저장은 실패해도 글쓰기를 막지 않는다.
+  }
+}

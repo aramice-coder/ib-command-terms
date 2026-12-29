@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { findTerm } from '../data/terms'
-import { deleteExample, getExamples, getProfile, saveProfile } from '../lib/storage'
+import ExampleList from '../components/ExampleList'
+import { getExamples, getProfile, saveProfile } from '../lib/storage'
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState(getProfile)
@@ -11,12 +11,6 @@ export default function ProfilePage() {
     const next = { ...profile, ...patch }
     setProfile(next)
     saveProfile(next)
-  }
-
-  const remove = (id: string) => {
-    if (!window.confirm('이 예시를 삭제할까요? 되돌릴 수 없어요.')) return
-    deleteExample(id)
-    setExamples(getExamples())
   }
 
   return (
@@ -40,30 +34,7 @@ export default function ProfilePage() {
           아직 쓴 예시가 없어요. <Link to="/">반응지시어를 검색해서</Link> 첫 예시를 써 보세요.
         </p>
       )}
-      <ul className="examples">
-        {examples.map((ex) => {
-          const term = findTerm(ex.termId)
-          if (!term) return null
-          return (
-            <li key={ex.id}>
-              <h3>{term.name}</h3>
-              <dl>
-                {term.fields.map((f) => (
-                  <div key={f.key}>
-                    <dt>{f.label}</dt>
-                    <dd>{ex.values[f.key]}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="actions">
-                <time>{new Date(ex.updatedAt).toLocaleDateString('ko-KR')}</time>
-                <Link to={`/term/${term.id}?edit=${ex.id}`}>고치기</Link>
-                <button onClick={() => remove(ex.id)}>삭제</button>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
+      <ExampleList examples={examples} onChange={() => setExamples(getExamples())} showTerm />
     </main>
   )
 }
